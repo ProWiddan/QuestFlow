@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "QuestFlow",
+  "version": "1.0.0",
+  "description": "Open-source, privacy-first Discord Quest automation, progress tracker, and auto-claimer.",
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "offscreen",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://canary.discord.com/*",
+    "https://ptb.discord.com/*"
+  ],
+  "action": {
+    "default_title": "QuestFlow",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background/sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "css": ["src/content/panel.css"],
+      "js": ["src/content/bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "js": ["src/content/main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "discord_desktop_ua",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/icons/*"
+      ],
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ]
+    }
+  ]
+}

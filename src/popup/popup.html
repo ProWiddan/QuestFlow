@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuestFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-left">
+          <img src="../../assets/icons/icon32.png" alt="QuestFlow" class="logo" width="20" height="20" />
+          <span class="title">QuestFlow</span>
+        </div>
+        <span id="conn-badge" class="badge">Disconnected</span>
+      </header>
+
+      <section class="disclaimer-view" id="disclaimer-view" hidden>
+        <div class="disclaimer-card">
+          <div class="disclaimer-title">Use at Your Own Risk</div>
+          <p class="disclaimer-copy">
+            Discord prohibits automated quest progression and actively bans accounts detected using
+            auto-questers. By continuing, you accept full responsibility for any account action.
+          </p>
+          <p class="disclaimer-note">
+            Note: Rewards must be claimed manually in Discord to pass CAPTCHA verification.
+          </p>
+          <button type="button" id="accept-disclaimer" class="btn btn-primary disclaimer-btn">
+            I Understand, Continue
+          </button>
+        </div>
+      </section>
+
+      <div id="main-view" hidden>
+      <section class="summary-bar" id="summary-bar">
+        <div class="summary-stats">
+          <span id="stat-summary">No Discord Quests tab open</span>
+        </div>
+        <div class="summary-actions" id="summary-actions"></div>
+      </section>
+
+      <section class="controls">
+        <div class="control-row">
+          <div class="control-copy">
+            <span class="control-label">Execution Mode</span>
+            <span class="control-sub">Run quests one-by-one or concurrently</span>
+          </div>
+          <div class="seg" id="mode-seg" data-mode="sequential" role="group" aria-label="Execution mode">
+            <button type="button" id="mode-seq" class="seg-btn">Sequential</button>
+            <button type="button" id="mode-par" class="seg-btn">Parallel</button>
+          </div>
+        </div>
+
+        <label class="control-row">
+          <div class="control-copy">
+            <span class="control-label">Auto-Enroll</span>
+            <span class="control-sub">Accept new supported quests automatically</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="opt-auto-enroll" />
+            <span class="switch-track"></span>
+          </span>
+        </label>
+
+        <label class="control-row">
+          <div class="control-copy">
+            <span class="control-label">Keep-Alive Audio</span>
+            <span class="control-sub">Prevent browser throttling when AFK</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="opt-keep-alive" />
+            <span class="switch-track"></span>
+          </span>
+        </label>
+
+        <label class="control-row">
+          <div class="control-copy">
+            <span class="control-label">Desktop Notifications</span>
+            <span class="control-sub">Notify when a quest finishes</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="opt-notifications" />
+            <span class="switch-track"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="quests-section">
+        <div class="quests-toolbar">
+          <input type="text" id="search-input" class="search-input" placeholder="Search quests..." />
+          <div class="filter-row" id="filter-row"></div>
+        </div>
+        <div class="quest-list" id="quest-list"></div>
+      </section>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
