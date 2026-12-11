@@ -1757,10 +1757,6 @@
         el(
           "div",
           { className: "qf-footer" },
-          el("span", {
-            className: "qf-footer-note",
-            textContent: isLeader ? "Local · Active tab" : "Synced from primary Discord tab"
-          }),
           el(
             "span",
             { className: "qf-footer-credit" },
@@ -2050,13 +2046,6 @@
 
     const refreshBtn = panel.querySelector(".qf-refresh-btn");
     if (refreshBtn) refreshBtn.classList.toggle("is-spinning", isScanning);
-
-    const footerNote = panel.querySelector(".qf-footer-note");
-    if (footerNote) {
-      footerNote.textContent = isLeader
-        ? "Local · Active tab"
-        : "Synced from primary Discord tab";
-    }
 
     updateHeaderMeta();
     if (!uiState.minimized) {

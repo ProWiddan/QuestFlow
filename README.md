@@ -88,6 +88,7 @@ QuestFlow/
 ├── manifest.json                 # MV3 manifest (permissions scoped to *.discord.com)
 ├── rules.json                    # declarativeNetRequest desktop User-Agent rule
 ├── LICENSE                       # MIT License
+├── PRIVACY.md                    # Privacy policy (zero data collection)
 ├── README.md                     # Documentation
 ├── .gitignore
 ├── assets/
@@ -115,7 +116,7 @@ QuestFlow/
 - **Use at your own risk.** Discord strictly prohibits automated quest progression and actively suspends or bans accounts detected using auto-questers.
 - QuestFlow enforces a first-launch acknowledgment prompt before any quest loop or enrollment can run.
 - Reward claiming is intentionally **manual** — clicking **Claim** opens the quest directly in Discord so you can complete CAPTCHA verification yourself.
-- No Discord tokens, cookies, or account credentials are ever read or transmitted outside `discord.com`.
+- No Discord tokens, cookies, or account credentials are ever read or transmitted outside `discord.com`. See [PRIVACY.md](PRIVACY.md).
 
 ---
 

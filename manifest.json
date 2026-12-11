@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "QuestFlow",
   "version": "1.0.0",
-  "description": "Open-source, privacy-first Discord Quest automation, progress tracker, and auto-claimer.",
+  "minimum_chrome_version": "116",
+  "description": "Open-source, privacy-first Discord Quest progress tracker and automation assistant.",
   "permissions": [
     "declarativeNetRequestWithHostAccess",
     "storage",
