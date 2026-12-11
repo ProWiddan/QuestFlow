@@ -8,6 +8,16 @@ Open-source, privacy-first Chrome extension for tracking and automating Discord 
 
 ---
 
+## Preview
+
+<div align="center">
+  <img src="docs/assets/toolbar-popup.png" alt="QuestFlow Toolbar Popup" width="380" />
+  <br />
+  <sub><em>Live-synced browser toolbar popup</em></sub>
+</div>
+
+---
+
 ## Features
 
 - **100% Local & Private** — Runs completely inside your browser with no external servers, tracking, or account data sharing.
@@ -65,6 +75,7 @@ QuestFlow/
 ├── PRIVACY.md                    # Privacy policy
 ├── README.md                     # Documentation
 ├── assets/icons/                 # Extension icons
+├── docs/assets/                  # README screenshots
 └── src/
     ├── background/               # Background worker & notifications
     ├── offscreen/                # Keep-alive helper
