@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prowiddan.github.io/QuestFlow/sitemap.xml

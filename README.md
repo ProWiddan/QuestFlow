@@ -1,34 +1,41 @@
-# QuestFlow
+<div align="center">
 
-Open-source, privacy-first Chrome extension for tracking and automating Discord Quests directly inside your browser.
+# QuestFlow — Discord Quest Extension
 
+**A clean, lightweight Chrome extension for tracking and automating Discord Quests directly in your browser.**
+
+[![GitHub stars](https://img.shields.io/github/stars/ProWiddan/QuestFlow?style=flat&color=38A892)](https://github.com/ProWiddan/QuestFlow/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Manifest: V3](https://img.shields.io/badge/Manifest-V3-38A892.svg)](#)
 [![Browser: Chromium](https://img.shields.io/badge/Browser-Chrome%20%7C%20Edge%20%7C%20Brave-555555.svg)](#)
+
+[Installation](#installation) · [Features](#features) · [FAQ](#faq) · [Privacy Policy](PRIVACY.md)
+
+</div>
 
 ---
 
 ## Preview
 
 <div align="center">
-  <img src="docs/assets/toolbar-popup.png" alt="QuestFlow Toolbar Popup" width="380" />
+  <img src="docs/assets/toolbar-popup.png" alt="QuestFlow Discord Quest Chrome Extension Toolbar Popup" width="380" />
   <br />
-  <sub><em>Live-synced browser toolbar popup</em></sub>
+  <sub><em>Browser toolbar popup synced live with Discord Quests</em></sub>
 </div>
 
 ---
 
 ## Features
 
-- **100% Local & Private** — Runs completely inside your browser with no external servers, tracking, or account data sharing.
-- **Supports Core Quest Types** — Automates Video, Mobile Video, Desktop Play, Stream, and Activity quests.
-- **Sequential & Parallel Modes** — Complete quests one by one or all at once, with automatic refresh when switching modes.
+- **Core Quest Support** — Automates **Video**, **Mobile Video**, **Desktop Play**, **Stream**, and **Activity** quests (including Discord Orbs and in-game rewards).
+- **Sequential & Parallel Modes** — Complete quests one at a time or run all queued quests together, with automatic refresh when switching modes.
 - **Auto-Enroll & Queue Controls** — Accept available quests in one click or automatically, and pause, resume, or retry anytime.
-- **Manual Reward Claiming** — Highlights finished quests as claimable and opens Discord directly so you can complete CAPTCHA verification yourself.
-- **Clean Interface & Toolbar Popup** — Translucent dark panel on Discord Quest pages that minimizes into a corner pill, synced with the browser toolbar popup.
-- **Search, Filter & Sort** — Filter quests by status (`All`, `Active`, `Available`, `Claimable`, `Done`) and sort by expiry, duration, or progress.
-- **Keep-Alive & Notifications** — Optional background keep-alive for AFK sessions and desktop alerts when a quest finishes.
-- **First-Launch Safety Prompt** — Displays a clear "Use at Your Own Risk" notice before any automation runs.
+- **Manual Reward Claiming** — Highlights finished quests as claimable and opens Discord directly so you can pass CAPTCHA verification yourself.
+- **Minimizable Translucent Dock & Popup** — Unobtrusive dark panel on Discord Quest pages that minimizes to a corner pill, synced with the toolbar popup.
+- **Search, Filter & Sort** — Quickly filter by status (`All`, `Active`, `Available`, `Claimable`, `Done`) and sort by expiry, duration, or progress.
+- **Keep-Alive & Notifications** — Optional silent background keep-alive for AFK sessions and desktop alerts when a quest finishes.
+- **Private by Design** — Runs completely inside your browser on `discord.com` with no external services.
+- **First-Launch Safety Prompt** — Requires acknowledging the "Use at Your Own Risk" warning before any automation starts.
 
 ---
 
@@ -36,7 +43,7 @@ Open-source, privacy-first Chrome extension for tracking and automating Discord 
 
 ### Requirements
 
-- Any Chromium-based browser (Google Chrome, Microsoft Edge, Brave, Arc)
+- Any Chromium-based desktop browser (Google Chrome, Microsoft Edge, Brave, or Arc)
 
 ### Steps
 
@@ -65,32 +72,39 @@ git clone https://github.com/ProWiddan/QuestFlow.git
 
 ---
 
+## FAQ
+
+**Is QuestFlow safe to inspect and use?**  
+All source code is available in this repository under the MIT License and runs locally in your browser. See [PRIVACY.md](PRIVACY.md) for details.
+
+**Can Discord ban accounts for quest automation?**  
+Yes. Discord prohibits automated quest progression and may suspend or ban accounts detected using auto-questers. QuestFlow displays a "Use at Your Own Risk" notice on first launch before running anything.
+
+**Why doesn't QuestFlow auto-claim rewards?**  
+Discord requires CAPTCHA verification to claim rewards. When a quest completes, QuestFlow notifies you and provides a **Claim** button that opens the quest in Discord.
+
+**Which browsers are supported?**  
+Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium-based desktop browsers supporting Manifest V3.
+
+---
+
 ## Project structure
 
 ```text
 QuestFlow/
-├── manifest.json                 # Extension configuration
+├── manifest.json                 # Extension configuration (Manifest V3)
 ├── rules.json                    # Browser request rules
 ├── LICENSE                       # MIT License
 ├── PRIVACY.md                    # Privacy policy
 ├── README.md                     # Documentation
 ├── assets/icons/                 # Extension icons
-├── docs/assets/                  # README screenshots
+├── docs/                         # GitHub Pages site & preview assets
 └── src/
     ├── background/               # Background worker & notifications
     ├── offscreen/                # Keep-alive helper
     ├── content/                  # Discord page integration & panel UI
     └── popup/                    # Browser toolbar popup
 ```
-
----
-
-## Safety & disclaimer
-
-- **Use at your own risk.** Discord prohibits automated quest completion and may suspend or ban accounts detected using auto-questers.
-- QuestFlow requires you to acknowledge this risk on first launch before any automation runs.
-- Reward claiming is **manual** — clicking **Claim** opens the quest in Discord so you can complete the CAPTCHA yourself.
-- Your Discord credentials and cookies never leave your browser. See [PRIVACY.md](PRIVACY.md).
 
 ---
 
@@ -106,6 +120,12 @@ QuestFlow/
 
 ---
 
+## Support
+
+If QuestFlow helped you out, feel free to leave a **Star** on the repository.
+
+---
+
 ## License
 
 MIT License. See [LICENSE](LICENSE).
@@ -114,7 +134,7 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Contributing
 
-Issues and pull requests are welcome. Please test changes in Chrome/Edge on `discord.com/quest-home` and keep the extension 100% local with no external APIs or data collection.
+Issues and pull requests are welcome. Please test changes in Chrome or Edge on `discord.com/quest-home`.
 
 ---
 

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuestFlow — Discord Quest Chrome Extension</title>
+  <meta name="description" content="A clean, lightweight Chrome extension for tracking and automating Discord Quests (Video, Desktop Play, Stream, and Activity) right in your browser." />
+  <link rel="canonical" href="https://prowiddan.github.io/QuestFlow/" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ProWiddan/QuestFlow/main/assets/icons/icon128.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QuestFlow — Discord Quest Chrome Extension" />
+  <meta property="og:description" content="Track and automate Discord Quests cleanly from your browser. Built for Chrome, Edge, and Brave." />
+  <meta property="og:url" content="https://prowiddan.github.io/QuestFlow/" />
+  <meta property="og:image" content="https://prowiddan.github.io/QuestFlow/assets/social-preview.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuestFlow — Discord Quest Extension" />
+  <meta name="twitter:description" content="Track and automate Discord Quests cleanly from your browser." />
+  <meta name="twitter:image" content="https://prowiddan.github.io/QuestFlow/assets/social-preview.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuestFlow",
+    "operatingSystem": "Windows, macOS, Linux",
+    "applicationCategory": "BrowserApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://github.com/ProWiddan/QuestFlow",
+    "description": "A clean, lightweight Chrome extension for tracking and automating Discord Quests inside your browser.",
+    "author": {
+      "@type": "Person",
+      "name": "Sujayram Prasad",
+      "url": "https://prowiddan.me"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(56, 168, 146, 0.08), transparent 45%), #0f1116;
+      color: #eef1f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: #69d9c2; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #eef1f6;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: #9ba3b0;
+    }
+    .nav-links a { color: #aeb7c4; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      padding: 52px 0;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 0; }
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+    .lead {
+      font-size: 16px;
+      color: #a6afbd;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eef1f6;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+    .btn-primary {
+      background: #eef1f6;
+      color: #0f1116;
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .preview-img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: block;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 42px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #f3f5f8;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #9ba3b0;
+    }
+    pre {
+      background: #14171e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #dce2ec;
+    }
+    .warn {
+      background: rgba(212, 155, 59, 0.08);
+      border: 1px solid rgba(212, 155, 59, 0.25);
+      border-left: 3px solid #d49b3b;
+      border-radius: 7px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #e6d7b8;
+      margin-top: 28px;
+    }
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #7c8594;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <img src="https://raw.githubusercontent.com/ProWiddan/QuestFlow/main/assets/icons/icon32.png" alt="QuestFlow icon" width="24" height="24" style="border-radius:5px" />
+        <span>QuestFlow</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/ProWiddan/QuestFlow/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/ProWiddan/QuestFlow">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>Track &amp; Automate Discord Quests</h1>
+        <p class="lead">
+          QuestFlow is a clean, lightweight Manifest V3 Chrome extension for managing Discord Quests directly inside your browser.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/ProWiddan/QuestFlow">View on GitHub</a>
+          <a class="btn" href="#install">Quick Install</a>
+        </div>
+      </div>
+      <div>
+        <img class="preview-img" src="assets/toolbar-popup.png" alt="QuestFlow Chrome Extension Toolbar Popup" />
+      </div>
+    </section>
+
+    <h2 id="features">Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Core Quest Types</h3>
+        <p>Supports Video, Mobile Video, Desktop Play, Stream, and Activity quests right inside Discord.</p>
+      </div>
+      <div class="card">
+        <h3>Sequential &amp; Parallel</h3>
+        <p>Switch cleanly between one-by-one or concurrent quest execution with automatic refresh.</p>
+      </div>
+      <div class="card">
+        <h3>Minimizable Dock &amp; Popup</h3>
+        <p>Translucent in-page dock that minimizes to a corner pill, synced with the browser toolbar popup.</p>
+      </div>
+      <div class="card">
+        <h3>Manual Claim Flow</h3>
+        <p>Notifies you on completion and opens the quest in Discord so you can pass CAPTCHA safely.</p>
+      </div>
+    </div>
+
+    <h2 id="install">Installation</h2>
+    <p style="color:#a6afbd; font-size:14px;">Clone the repository (no unzipping required) and load it in Chrome, Edge, or Brave:</p>
+    <pre><code>git clone https://github.com/ProWiddan/QuestFlow.git</code></pre>
+    <p style="color:#a6afbd; font-size:14px;">
+      Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the <code>QuestFlow</code> folder.
+    </p>
+
+    <div class="warn">
+      <strong>Use at your own risk:</strong> Discord prohibits automated quest progression and may suspend or ban accounts detected using auto-questers.
+    </div>
+
+    <footer>
+      <span>Made by <a href="https://github.com/ProWiddan">ProWiddan</a> · MIT License</span>
+      <span><a href="https://prowiddan.me">prowiddan.me</a></span>
+    </footer>
+  </div>
+</body>
+</html>
