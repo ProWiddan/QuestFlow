@@ -1760,7 +1760,19 @@
           el("span", {
             className: "qf-footer-note",
             textContent: isLeader ? "Local · Active tab" : "Synced from primary Discord tab"
-          })
+          }),
+          el(
+            "span",
+            { className: "qf-footer-credit" },
+            "Made by ",
+            el("a", {
+              href: "https://github.com/ProWiddan",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "qf-footer-link",
+              textContent: "ProWiddan"
+            })
+          )
         )
       )
     );

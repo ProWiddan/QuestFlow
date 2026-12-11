@@ -825,14 +825,30 @@
 
 /* Footer */
 .qf-footer {
-  padding: 6px 12px;
+  padding: 7px 12px;
   background: rgba(8, 10, 14, 0.32);
   border-top: 1px solid rgba(255, 255, 255, 0.055);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 11px;
   color: #7c8594;
+}
+
+.qf-footer-credit {
+  white-space: nowrap;
+}
+
+.qf-footer-link {
+  color: #aeb7c4;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 130ms ease;
+}
+
+.qf-footer-link:hover {
+  color: #eef1f6;
 }
 
 /* Subtle native Discord quest tile indicator */

@@ -524,6 +524,26 @@ body {
   background: #d45b5b;
 }
 
+.popup-footer {
+  padding: 7px 14px;
+  background: rgba(8, 10, 14, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  font-size: 11px;
+  color: #7c8594;
+}
+
+.popup-footer a {
+  color: #aeb7c4;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 130ms ease;
+}
+
+.popup-footer a:hover {
+  color: #eef1f6;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .disclaimer-view,
   .seg::before,
